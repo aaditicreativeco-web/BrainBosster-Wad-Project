@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain Booster</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-color: #FFF0F5;
+    }
+    h1 {
+      color: darkblue;
+      font-weight:bold;
+      font-weight:900;
+    }
+    button {
+      cursor: pointer;
+    }
+    .card {
+      width: 70px;
+      height: 70px;
+      margin: 3px;
+      font-size: 30px;
+      background-color: lightblue;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Brain Booster</h1>
+  <p>Moves: <span id="moves">0</span></p>
+  <div id="board"></div>
+  <h2 id="message"></h2>
+  <button onclick="location.reload()">Restart</button>
+
+  <script>
+    var items = ["🍎","🍌","🍇","🍓","🍎","🍌","🍇","🍓",
+                 "🍉","🥝","🍒","🍍","🍉","🥝","🍒","🍍"];
+
+    // shuffle the cards
+    items.sort(function () {
+      return Math.random() - 0.5;
+    });
+
+    var first = null;
+    var second = null;
+    var moves = 0;
+    var pairs = 0;
+
+    // make 16 cards, 4 in each row
+    for (var i = 0; i < 16; i++) {
+      var card = document.createElement("button");
+      card.className = "card";
+      card.innerHTML = "?";
+      card.value = items[i];
+      card.onclick = openCard;
+      document.getElementById("board").appendChild(card);
+
+      if (i % 4 == 3) {
+        document.getElementById("board").appendChild(document.createElement("br"));
+      }
+    }
+
+    function openCard() {
+      // do nothing if card is already open or two cards are open
+      if (this.innerHTML != "?" || second != null) {
+        return;
+      }
+
+      this.innerHTML = this.value;
+
+      if (first == null) {
+        first = this;
+        return;
+      }
+
+      second = this;
+      moves++;
+      document.getElementById("moves").innerHTML = moves;
+
+      if (first.value == second.value) {
+        first.style.backgroundColor = "lightgreen";
+        second.style.backgroundColor = "lightgreen";
+        first = null;
+        second = null;
+        pairs++;
+
+        if (pairs == 8) {
+          document.getElementById("message").innerHTML = "You Win!";
+        }
+      } else {
+        setTimeout(closeCards, 800);
+      }
+    }
+
+    function closeCards() {
+      first.innerHTML = "?";
+      second.innerHTML = "?";
+      first = null;
+      second = null;
+    }
+  </script>
+
+</body>
+</html>
